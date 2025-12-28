@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Payoo</title>
+    <!-- link tailwind and daisy -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-slate-800">
+    <section class="max-w-md min-h-screen mx-auto py-6 bg-gray-200">
+
+        <header>
+            <nav class="flex justify-around items-center">
+                <img class="w-16" src="./assets/Group.png" alt="">
+                <div>
+                    <h1 class="text-3xl font-bold"> $ <span id="main-balance">4500</span></h1>
+                    <p class="border rounded p-1">available balance</p>
+                </div>
+                <button class="btn bg-blue-700 text-white">Logout</button>
+            </nav>
+
+            <section class="mt-10 max-w-sm mx-auto">
+                <h1 class="text-2xl font-bold mb-2">💥Welcome to Payoo!</h1>
+                <p>Enjoy easy and convenient financial services with us. Cashout charge is low and </p>
+
+                <div class="cards grid grid-cols-3 mt-14 gap-2">
+                    <div id="add-money-box" class="box border p-4 text-center rounded-sm cursor-pointer">
+                        <img class="w-8 mx-auto" src="./assets/wallet1.png" alt="">
+                        <h3>Add Money</h3>
+                    </div>
+
+                    <div id="cashout-box" class="box border p-4 text-center rounded-sm cursor-pointer">
+                        <img class="w-8 mx-auto" src="./assets/send1.png" alt="">
+                        <h3>Cash out</h3>
+                    </div>
+
+                    <div class="box border p-4 text-center rounded-sm cursor-pointer">
+                        <img class="w-8 mx-auto" src="./assets/money1.png" alt="">
+                        <h3>Transfer Money</h3>
+                    </div>
+
+                    <div class="box border p-4 text-center rounded-sm cursor-pointer">
+                        <img class="w-8 mx-auto" src="./assets/bonus1.png" alt="">
+                        <h3>Get Bonus</h3>
+                    </div>
+
+                    <div class="box border p-4 text-center rounded-sm cursor-pointer">
+                        <img class="w-8 mx-auto" src="./assets/purse1.png" alt="">
+                        <h3>Pay Bill</h3>
+                    </div>
+
+                    <div id="transaction-box" class="box border p-4 text-center rounded-sm cursor-pointer">
+                        <img class="w-8 mx-auto" src="./assets/transaction1.png" alt="">
+                        <h3>Transaction History</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Add Money -->
+            <section id="addmoney" class="max-w-sm mx-auto mt-4">
+                <h2 class="text-black font-bold mb-2">Add Money</h2>
+                <!-- Login Section -->
+                <form action="">
+                    <fieldset class="fieldset bg-base-200 border-base-300 rounded-box border p-4 max-w-sm mx-auto">
+
+                        <label class="label font-bold text-black">Select A Bank</label>
+                        <select id="allBank" class="select rounded-4xl">
+                            <option disabled selected>Select Bank</option>
+                            <option value="Bkash">Bkash</option>
+                            <option value="Nagad">Nagad</option>
+                            <option value="Rocket">Rocket</option>
+                            <option value="Upai">Upai</option>
+                            <option value="Nexus">Nexus</option>
+                        </select>
+
+                        <label class="label font-bold text-black">Account Number</label>
+                        <input value="01875980035" id="account-number" type="number" class="input rounded-4xl"
+                            placeholder="Enter 11 digit account number" required />
+
+                        <label class="label font-bold text-black">Amount to Add</label>
+                        <input id="amount" type="number" class="input rounded-4xl"
+                            placeholder="Enter amount to withdraw" required />
+
+                        <label class="label font-bold text-black">Pin Number</label>
+                        <input value="1234" id="pin-number" type="text" class="input rounded-4xl"
+                            placeholder="Enter 4 digit pin 1234" required />
+
+                        <button id="add-money-btn" class="btn bg-blue-700 text-white mt-4 rounded-4xl border-0">Add
+                            Money</button>
+                    </fieldset>
+                </form>
+            </section>
+
+            <!-- Cash Out -->
+            <section id="cashout" class="max-w-sm mx-auto">
+                <h2 class="text-black font-bold mt-4 mb-2">Cash Out</h2>
+                <form action="">
+                    <fieldset class="fieldset bg-base-200 border-base-300 rounded-box border p-4 max-w-sm mx-auto">
+
+                        <label class="label font-bold text-black">Agent Number</label>
+                        <input value="01875980035" id="account-number" type="number" class="input rounded-4xl"
+                            placeholder="Enter 11 digit account number" required />
+
+                        <label class="label font-bold text-black">Amount</label>
+                        <input id="cashout-amount" type="number" class="input rounded-4xl"
+                            placeholder="Enter amount to withdraw" required />
+
+                        <label class="label font-bold text-black">Pin Number</label>
+                        <input value="1234" id="cashout-pin" type="text" class="input rounded-4xl"
+                            placeholder="Enter 4 digit pin 1234" required />
+
+                        <button id="cashout-btn" class="btn bg-blue-700 text-white mt-4 rounded-4xl border-0">Withdraw
+                            Money</button>
+                    </fieldset>
+                </form>
+            </section>
+
+            <!-- Transaction History -->
+            <section id="transaction-history" class="max-w-sm mx-auto">
+                <h1 class="text-3xl text-red-400 text-center font-bold mt-4 mb-2">Transaction History</h1>
+
+                <div id="transaction-container">
+
+                </div>
+            </section>
+        </header>
+
+    </section>
+
+    <script src="./utilities/utilities.js"></script>
+    <script src="./js/toggle.js"></script>
+    <script src="./js/add-money.js"></script>
+    <script src="./js/cashout.js"></script>
+    <script src="./js/transaction-history.js"></script>
+
+
+</body>
+
+</html>
